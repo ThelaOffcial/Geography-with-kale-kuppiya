@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Geography with කාලේ කුප්පිය | Elite Geography Mastery</title>
+    
+    <!-- Fonts: Oxanium for headings, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #1E2F5A;
+            --primary-light: #2C3F6E;
+            --accent: #E8B86B;
+            --accent-dark: #D49C3F;
+            --dark: #11161f;
+            --light: #F8FAFE;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(30, 47, 90, 0.15);
+            --shadow-sm: 0 10px 30px -8px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F0F4FC 0%, #E9EEF7 100%);
+            color: var(--dark);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .section-title, .class-title, .logo-text {
+            font-family: 'Oxanium', sans-serif;
+            font-weight: 700;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 10% 20%, rgba(232,184,107,0.08) 0%, rgba(30,47,90,0.02) 80%);
+        }
+
+        /* ----- compact navbar with scroll shrink ----- */
+        #navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 5%;
+            padding: 0.6rem 1.8rem;
+            position: sticky;
+            top: 15px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(232, 184, 107, 0.3);
+            border-radius: 60px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        /* when scrolled, navbar becomes more compact */
+        #navbar.scrolled {
+            margin: 8px 5%;
+            padding: 0.35rem 1.8rem;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+            border-color: rgba(232, 184, 107, 0.6);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .logo-svg-wrap {
+            background: var(--primary);
+            padding: 6px 8px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--accent);
+            transition: transform 0.2s ease;
+        }
+
+        .logo-svg-wrap:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-text {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            background: linear-gradient(120deg, var(--accent) 20%, #F7D98C 40%, #F7D98C 60%, var(--accent) 80%);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            font-weight: 800;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--accent-dark); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .cta-btn {
+            background: var(--primary);
+            color: var(--accent) !important;
+            padding: 8px 24px !important;
+            border-radius: 40px;
+            border: 1px solid var(--accent);
+            font-weight: 700 !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent);
+            color: var(--primary) !important;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(232,184,107,0.3);
+        }
+
+        /* animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+
+        .section-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 50px 5% 70px;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent-dark));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            border-radius: 2px;
+        }
+
+        .section-subhead {
+            font-size: 1rem;
+            color: #3D4A5C;
+            max-width: 700px;
+            margin: 20px 0 40px 0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 70px 5% 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-dark));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .join-button {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: var(--primary);
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            margin-top: 28px;
+            display: inline-block;
+            box-shadow: 0 8px 18px rgba(232,184,107,0.3);
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .join-button:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(232,184,107,0.4);
+            background: var(--accent-dark);
+        }
+
+        /* glass cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.85);
+            border-color: rgba(232,184,107,0.6);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-text {
+            flex: 1.4;
+        }
+        .about-highlight {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-left: 4px solid var(--accent);
+            padding: 28px 24px;
+            border-radius: 32px;
+        }
+        .stat-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        .stat-list li {
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+        .stat-list li::before {
+            content: "✦";
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .class-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 35px;
+            margin-top: 20px;
+        }
+        .class-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 1.8rem;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: var(--shadow-sm);
+        }
+        .class-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.85);
+            border-color: rgba(232,184,107,0.5);
+            box-shadow: var(--shadow-lg);
+        }
+        .class-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        .class-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent-dark));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .schedule {
+            font-size: 0.85rem;
+            background: rgba(232,184,107,0.2);
+            backdrop-filter: blur(4px);
+            padding: 8px 14px;
+            border-radius: 40px;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        /* form with proper spacing */
+        .form-section {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 45px 40px;
+            margin: 20px 0 40px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .form-group {
+            margin-bottom: 28px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: 1px solid rgba(30,47,90,0.2);
+            background: rgba(255,255,255,0.95);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(232,184,107,0.2);
+            background: white;
+        }
+        .submit-btn {
+            background: var(--primary);
+            color: var(--accent);
+            border: none;
+            padding: 14px 38px;
+            font-weight: 800;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            margin-top: 12px;
+            display: inline-block;
+        }
+        .submit-btn:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(232,184,107,0.3);
+        }
+        .form-note {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #5a6879;
+        }
+
+        /* contact */
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 40px 35px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* footer */
+        .footer-distinct {
+            background: var(--primary);
+            color: #e0e4ed;
+            padding: 50px 5% 30px;
+            border-top: 1px solid var(--accent);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .footer-col h4 {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        .footer-col p, .footer-col a {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: #cdd3e6;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .footer-col a:hover {
+            color: var(--accent);
+            transform: translateX(3px);
+            display: inline-block;
+        }
+        .social-icons {
+            display: flex;
+            gap: 18px;
+            margin-top: 15px;
+        }
+        .social-icons a {
+            background: rgba(255,255,255,0.1);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .social-icons a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-5px) scale(1.1);
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(232,184,107,0.3);
+            font-size: 0.8rem;
+        }
+        .footer-bottom a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        section[id] {
+            scroll-margin-top: 90px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .popup-message {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: var(--accent);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 1100;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            border-left: 4px solid var(--accent);
+        }
+        .popup-message.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 780px) {
+            #navbar {
+                flex-direction: column;
+                gap: 12px;
+                padding: 0.7rem 1.2rem;
+                border-radius: 40px;
+                margin: 8px 4%;
+            }
+            #navbar.scrolled {
+                padding: 0.4rem 1.2rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .class-title {
+                font-size: 1.4rem;
+            }
+            .footer-grid {
+                gap: 30px;
+                text-align: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+            .form-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-gradient"></div>
+
+<nav id="navbar">
+    <a class="nav-logo" href="#home">
+        <div class="logo-svg-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="9" stroke="#E8B86B" stroke-width="1.6" fill="none"/>
+                <path d="M3 12H21M12 3C9.8 5.4 8.5 8.6 8.5 12C8.5 15.4 9.8 18.6 12 21C14.2 18.6 15.5 15.4 15.5 12C15.5 8.6 14.2 5.4 12 3Z" stroke="#E8B86B" stroke-width="1.5" fill="none"/>
+                <circle cx="12" cy="12" r="2" fill="#E8B86B" stroke="none"/>
+            </svg>
+        </div>
+        <span class="logo-text">Geography with <span>කාලේ kuppiya</span></span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about-us">About Us</a></li>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#contact" class="cta-btn">Contact Us</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero fade-up">
+    <h1>Master the <span style="color: var(--accent); background: none; -webkit-text-fill-color: var(--accent);">World</span>.</h1>
+    <p style="color: #2C3E66; max-width: 680px; margin: 0 auto; line-height: 1.6; font-size: 1.05rem;">
+        Experience world-class geography education with <strong>කාලේ කුප්පිය</strong>. Theory, revision & paper classes — designed for excellence.
+    </p>
+    <button class="join-button" onclick="document.getElementById('join-form-section').scrollIntoView({ behavior: 'smooth' });">✧ Join a Class ✧</button>
+</section>
+
+<!-- About -->
+<section id="about-us" class="reveal">
+    <div class="section-container">
+        <h2 class="section-title">Beyond Boundaries</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p style="font-size: 1.1rem; font-weight: 500; margin-bottom: 20px;">🌏 Geography isn’t just maps — it’s the story of our planet, cultures, and future.</p>
+                <p style="margin-bottom: 20px;">At <strong>Geography with කාලේ කුප්පිය</strong>, we merge traditional geographic wisdom with modern analytical tools. Our academy provides immersive learning for Advanced Level (Local, Edexcel, Cambridge) and university aspirants. Every session is crafted to develop spatial thinking, fieldwork expertise, and exam excellence.</p>
+                <p>Our methodology blends live case studies, GIS demonstrations, and interactive discussions. We believe geography shapes global citizens.</p>
+            </div>
+            <div class="about-highlight glass-card">
+                <p><strong>✦ Why we’re different</strong></p>
+                <ul class="stat-list">
+                    <li>95% pass rate in 2024 regional exams</li>
+                    <li>Live satellite imagery & geospatial labs</li>
+                    <li>Personalized mentorship & doubt-clearing</li>
+                    <li>Recorded backups for every class</li>
+                    <li>Past paper banks & model answers</li>
+                </ul>
+            </div>
+        </div>
+        <div style="margin-top: 40px; background: rgba(255,255,240,0.6); backdrop-filter: blur(8px); padding: 18px 24px; border-radius: 28px;">
+            <p style="font-weight: 600;">🎓 <strong>Course focus:</strong> Physical Geography · Human Geography · Geographical Techniques · Regional Planning · Map & GIS interpretation. Sinhala & English mediums.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Classes: Theory, Revision, Paper -->
+<section id="classes" class="reveal">
+    <div class="section-container">
+        <h2 class="section-title">Our Class Streams</h2>
+        <p class="section-subhead">Choose the perfect track to master geography — live online sessions with expert educators.</p>
+        <div class="class-types">
+            <div class="class-card">
+                <div class="class-icon">📘</div>
+                <div class="class-title">Theory Class</div>
+                <div class="class-desc">Comprehensive coverage of the syllabus: physical, human, and regional geography. Build strong conceptual foundations with detailed explanations and visual aids.</div>
+                <div class="schedule">🗓️ Mon & Wed | 4:30 PM – 6:00 PM (SLST)</div>
+                <div class="schedule" style="margin-top: 5px;">👥 Instructor: Prof. N. Samaraweera</div>
+            </div>
+            <div class="class-card">
+                <div class="class-icon">🔄</div>
+                <div class="class-title">Revision Class</div>
+                <div class="class-desc">Intensive recap of key topics, model answer discussions, and rapid-fire Q&A sessions. Perfect for exam preparation and memory reinforcement.</div>
+                <div class="schedule">🗓️ Friday | 5:00 PM – 6:30 PM (SLST)</div>
+                <div class="schedule" style="margin-top: 5px;">👥 Senior Lecturers Panel</div>
+            </div>
+            <div class="class-card">
+                <div class="class-icon">📝</div>
+                <div class="class-title">Paper Class</div>
+                <div class="class-desc">Structured past paper discussions, time management strategies, and examiner tips. Solve real exam questions with step-by-step guidance.</div>
+                <div class="schedule">🗓️ Saturday | 9:30 AM – 11:30 AM (SLST)</div>
+                <div class="schedule" style="margin-top: 5px;">👥 Examiner Panel & Mr. R. Fernando</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Registration Form - improved spacing -->
+<div id="join-form-section" class="section-container reveal" style="padding-top: 20px;">
+    <h2 class="section-title">Register for a Class</h2>
+    <div class="form-section">
+        <form id="registrationForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+                <label for="fullname">Full Name *</label>
+                <input type="text" id="fullname" name="fullname" required placeholder="e.g., Kusal Perera">
+            </div>
+            <div class="form-group">
+                <label for="nic">NIC / Passport Number *</label>
+                <input type="text" id="nic" name="nic" required placeholder="e.g., 199512345678 or 123456789V">
+            </div>
+            <div class="form-group">
+                <label for="classType">Select Class *</label>
+                <select id="classType" name="classType" required>
+                    <option value="">-- Choose a class --</option>
+                    <option value="Theory Class">📘 Theory Class (Mon/Wed 4:30 PM)</option>
+                    <option value="Revision Class">🔄 Revision Class (Fri 5:00 PM)</option>
+                    <option value="Paper Class">📝 Paper Class (Sat 9:30 AM)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address (optional)</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com">
+            </div>
+            <button type="submit" class="submit-btn">Submit Registration</button>
+            <div class="form-note">✨ After submission, our team will contact you with joining details within 24 hours.</div>
+        </form>
+    </div>
+</div>
+
+<!-- Contact -->
+<section id="contact" class="reveal">
+    <div class="section-container">
+        <h2 class="section-title">Let’s Connect</h2>
+        <div class="contact-flex">
+            <div class="contact-info">
+                <h4>📬 Get in touch</h4>
+                <div class="contact-detail"><span>📧 Email:</span> hello@geokuppiya.lk</div>
+                <div class="contact-detail"><span>📞 Hotline:</span> +94 77 123 4567 / +94 11 234 5678</div>
+                <div class="contact-detail"><span>💬 WhatsApp:</span> 071 234 5678 (Admin)</div>
+                <div class="contact-detail"><span>📍 Location:</span> Online (Worldwide) · Head Office: Colombo 07, Sri Lanka</div>
+            </div>
+            <div class="contact-info" style="border-left: 1px solid rgba(232,184,107,0.3); padding-left: 30px;">
+                <h4>⚡ Quick support</h4>
+                <p>For new registrations, trial class requests, or syllabus queries — our team responds within 2 hours during weekdays.</p>
+                <button style="background: var(--primary); border: none; padding: 12px 28px; border-radius: 50px; color: var(--accent); font-weight: 700; margin-top: 20px; cursor: pointer; font-family: 'Inter', sans-serif;" onclick="alert('📩 Reach us at hello@geokuppiya.lk or call +94 77 123 4567')">Request a callback →</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer with social icons and extra details -->
+<footer class="footer-distinct">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>Geography with කාලේ කුප්පිය</h4>
+            <p>Empowering the next generation of geographers through premium online education. Excellence in theory, revision & paper classes.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <p><a href="#home">Home</a></p>
+            <p><a href="#about-us">About Us</a></p>
+            <p><a href="#classes">Classes</a></p>
+            <p><a href="#contact">Contact</a></p>
+        </div>
+        <div class="footer-col">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-phone-alt"></i> +94 77 123 4567</p>
+            <p><i class="fas fa-envelope"></i> hello@geokuppiya.lk</p>
+            <p><i class="fas fa-map-marker-alt"></i> Colombo 07, Sri Lanka</p>
+        </div>
+        <div class="footer-col">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p style="margin-top: 15px;">Stay updated with latest class schedules and geography insights.</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Geography with කාලේ කුප්පiya. All rights reserved.</p>
+        <p>Developed by <a href="https://web.dualsyntax.com" target="_blank">DualSYntax IT</a> ⚡ | Excellence in digital education</p>
+        <p style="margin-top: 8px;"><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </div>
+</footer>
+
+<div id="popupMessage" class="popup-message"></div>
+
+<script>
+    // sticky nav effect with compact transition
+    window.addEventListener('scroll', function() {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 20) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+
+    function handleFormSubmit(event) {
+        event.preventDefault();
+        const fullname = document.getElementById('fullname').value.trim();
+        const nic = document.getElementById('nic').value.trim();
+        const classType = document.getElementById('classType').value;
+        if (!fullname || !nic || !classType) {
+            showPopupMessage('❌ Please fill all required fields.', '#d9534f');
+            return;
+        }
+        showPopupMessage(`✅ Thank you, ${fullname}! Registered for ${classType}. We'll contact you soon.`, '#2c7a2c');
+        document.getElementById('registrationForm').reset();
+    }
+
+    function showPopupMessage(msg, color) {
+        const popup = document.getElementById('popupMessage');
+        popup.innerHTML = msg;
+        popup.style.borderLeftColor = color === '#2c7a2c' ? '#2c7a2c' : '#d9534f';
+        popup.classList.add('show');
+        setTimeout(() => {
+            popup.classList.remove('show');
+        }, 4000);
+    }
+
+    const reveals = document.querySelectorAll('.reveal');
+    function revealOnScroll() {
+        for (let el of reveals) {
+            const windowHeight = window.innerHeight;
+            const revealTop = el.getBoundingClientRect().top;
+            const revealPoint = 120;
+            if (revealTop < windowHeight - revealPoint) {
+                el.classList.add('active');
+            }
+        }
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+</script>
+</body>
+</html>
